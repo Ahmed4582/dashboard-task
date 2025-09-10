@@ -1,0 +1,127 @@
+/* Font: modern Arabic/Latin friendly */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Purple-950 theme and derivatives */
+    --background: 270 65% 8%;
+    --foreground: 210 40% 98%;
+    --card: 270 60% 12%;
+    --card-foreground: 210 40% 98%;
+    --popover: 270 60% 12%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 270 85% 60%;
+    --primary-foreground: 270 65% 8%;
+    --secondary: 270 35% 18%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 270 30% 20%;
+    --muted-foreground: 270 25% 75%;
+    --accent: 286 85% 62%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 270 30% 24%;
+    --input: 270 30% 24%;
+    --ring: 270 85% 60%;
+    --radius: 0.75rem;
+    --chart-1: 270 85% 60%;
+    --chart-2: 286 85% 62%;
+    --chart-3: 260 70% 55%;
+    --chart-4: 245 65% 60%;
+    --chart-5: 320 75% 60%;
+  }
+
+  .dark {
+    --background: 270 65% 7%;
+    --foreground: 210 40% 98%;
+    --card: 270 60% 11%;
+    --card-foreground: 210 40% 98%;
+    --popover: 270 60% 10%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 270 90% 64%;
+    --primary-foreground: 270 65% 7%;
+    --secondary: 270 35% 17%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 270 30% 19%;
+    --muted-foreground: 270 25% 75%;
+    --accent: 286 90% 65%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 63% 41%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 270 30% 22%;
+    --input: 270 30% 22%;
+    --ring: 270 90% 64%;
+    --chart-1: 270 90% 64%;
+    --chart-2: 286 90% 65%;
+    --chart-3: 260 75% 58%;
+    --chart-4: 245 70% 62%;
+    --chart-5: 320 80% 62%;
+  }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Cairo', ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, 'Apple Color Emoji', 'Segoe UI Emoji';
+    font-size: 15px;
+    line-height: 1.6;
+    /* Calm, cohesive site background */
+    background-image:
+      radial-gradient(900px 480px at 15% -5%, hsl(var(--primary)/0.07), transparent 60%),
+      radial-gradient(800px 420px at 85% -10%, hsl(var(--accent)/0.07), transparent 60%),
+      linear-gradient(180deg, hsl(var(--background)), hsl(var(--background)));
+    background-attachment: fixed;
+  }
+  h1 { @apply text-2xl sm:text-3xl font-bold tracking-tight; }
+  h2 { @apply text-xl sm:text-2xl font-semibold tracking-tight; }
+  h3 { @apply text-lg sm:text-xl font-semibold; }
+  h4 { @apply text-base sm:text-lg font-medium; }
+
+  a { @apply text-primary underline-offset-4 hover:underline transition-colors; }
+  button, [role="button"], input, select, textarea { @apply transition-colors; }
+
+  ::selection {
+    background: hsl(var(--primary)/0.25);
+    color: hsl(var(--primary-foreground));
+  }
+}
+
+@layer components {
+  .btn-gradient {
+    @apply bg-gradient-to-r from-primary to-accent text-white shadow hover:opacity-95 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  }
+  .surface {
+    @apply rounded-xl border bg-card/80 backdrop-blur supports-[backdrop-filter]:bg-card/80;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--primary));
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary) / 0.8);
+}
