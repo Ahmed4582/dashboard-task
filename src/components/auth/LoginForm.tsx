@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { useAppDispatch, useAppSelector } from '../../store/hooks'
 import { loginStart, loginSuccess, loginFailure } from '../../store/slices/authSlice'
 import { addNotification } from '../../store/slices/notificationSlice'
@@ -16,6 +16,37 @@ const LoginForm: React.FC = () => {
     password: '',
   })
   const [errors, setErrors] = useState<Record<string, string>>({})
+  const [rememberMe, setRememberMe] = useState(false)
+
+  // Load saved form data from localStorage on component mount
+  useEffect(() => {
+    const savedFormData = localStorage.getItem('loginFormData')
+    const savedRememberMe = localStorage.getItem('rememberMe')
+    
+    if (savedFormData) {
+      try {
+        const parsedData = JSON.parse(savedFormData)
+        setFormData(parsedData)
+      } catch (error) {
+        console.error('Error parsing saved form data:', error)
+      }
+    }
+    
+    if (savedRememberMe === 'true') {
+      setRememberMe(true)
+    }
+  }, [])
+
+  // Save form data to localStorage whenever it changes (only if remember me is checked)
+  useEffect(() => {
+    if (rememberMe && (formData.username || formData.password)) {
+      localStorage.setItem('loginFormData', JSON.stringify(formData))
+      localStorage.setItem('rememberMe', 'true')
+    } else if (!rememberMe) {
+      localStorage.removeItem('loginFormData')
+      localStorage.removeItem('rememberMe')
+    }
+  }, [formData, rememberMe])
 
   const validateForm = () => {
     const newErrors: Record<string, string> = {}
@@ -58,6 +89,9 @@ const LoginForm: React.FC = () => {
           type: 'success',
           message: 'Login successful!',
         }))
+        
+        // Clear saved form data after successful login
+        localStorage.removeItem('loginFormData')
       } else {
         dispatch(loginFailure())
         dispatch(addNotification({
@@ -122,6 +156,19 @@ const LoginForm: React.FC = () => {
               {errors.password && (
                 <p className="text-sm text-destructive">{errors.password}</p>
               )}
+            </div>
+
+            <div className="flex items-center space-x-2">
+              <input
+                id="rememberMe"
+                type="checkbox"
+                checked={rememberMe}
+                onChange={(e) => setRememberMe(e.target.checked)}
+                className="h-4 w-4 text-primary rounded border-gray-300"
+              />
+              <Label htmlFor="rememberMe" className="text-sm text-muted-foreground">
+                Remember me
+              </Label>
             </div>
 
             <Button

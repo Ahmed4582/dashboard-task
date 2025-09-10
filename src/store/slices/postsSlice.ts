@@ -31,20 +31,10 @@ const initialState: PostsState = {
 export const fetchPosts = createAsyncThunk(
   'posts/fetchPosts',
   async (page: number = 1) => {
-    // Check if we have cached data
-    const cachedData = localStorage.getItem('postsData')
-    if (cachedData) {
-      const parsedData = JSON.parse(cachedData)
-      return { posts: parsedData, totalPages: Math.ceil(parsedData.length / 10) }
-    }
-    
-    // If no cached data, fetch from API
+    // Always fetch from API to get fresh data
     const response = await fetch(`https://jsonplaceholder.typicode.com/posts?_page=${page}&_limit=10`)
     const data = await response.json()
     const totalCount = response.headers.get('X-Total-Count') || '100'
-    
-    // Cache the data
-    localStorage.setItem('postsData', JSON.stringify(data))
     
     return { posts: data, totalPages: Math.ceil(parseInt(totalCount) / 10) }
   }
@@ -59,14 +49,6 @@ export const createPost = createAsyncThunk(
       id: Date.now(), // Simple ID generation
     }
     
-    // Update localStorage
-    const cachedData = localStorage.getItem('postsData')
-    if (cachedData) {
-      const parsedData = JSON.parse(cachedData)
-      parsedData.unshift(newPost)
-      localStorage.setItem('postsData', JSON.stringify(parsedData))
-    }
-    
     return newPost
   }
 )
@@ -74,17 +56,6 @@ export const createPost = createAsyncThunk(
 export const updatePost = createAsyncThunk(
   'posts/updatePost',
   async (post: Post) => {
-    // Update localStorage
-    const cachedData = localStorage.getItem('postsData')
-    if (cachedData) {
-      const parsedData = JSON.parse(cachedData)
-      const index = parsedData.findIndex((p: Post) => p.id === post.id)
-      if (index !== -1) {
-        parsedData[index] = post
-        localStorage.setItem('postsData', JSON.stringify(parsedData))
-      }
-    }
-    
     return post
   }
 )
@@ -92,14 +63,6 @@ export const updatePost = createAsyncThunk(
 export const deletePost = createAsyncThunk(
   'posts/deletePost',
   async (id: number) => {
-    // Update localStorage
-    const cachedData = localStorage.getItem('postsData')
-    if (cachedData) {
-      const parsedData = JSON.parse(cachedData)
-      const filteredData = parsedData.filter((p: Post) => p.id !== id)
-      localStorage.setItem('postsData', JSON.stringify(filteredData))
-    }
-    
     return id
   }
 )
